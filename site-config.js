@@ -1,10 +1,9 @@
 ﻿const SITE_CONFIG = {
-  brand: "Beauty Joice Mariot",
-  instagram: "https://www.instagram.com/joice_s_mariot/",
-  // Preencha com o número internacional, somente dígitos, quando confirmado.
-  whatsapp: "",
+  // Número internacional, somente dígitos (55 + DDD + número).
+  whatsapp: "5548920033845",
+  whatsappDisplay: "(48) 92003-3845",
   bookingUrl: "",
-  // Campos vazios mantêm o texto padrão da página ("Valor a confirmar", etc.).
+  // Campos vazios mantêm o texto padrão da página ("Sob consulta", etc.).
   course: {
     online: {
       price: "", // ex.: "R$ 497" ou "US$ 197"
@@ -19,39 +18,77 @@
       location: "",
     },
   },
-  cityRegion: "A confirmar com a Joice",
-  // Preencha com o endereço completo para mostrar o link "Ver no mapa".
+  // Contato: linhas vazias ficam escondidas. Com o endereço completo, o mapa aparece sozinho.
+  cityRegion: "",
   address: "",
-  hours: "A confirmar com a Joice",
-  budgetPolicy: "Consulte valores e disponibilidade pelo canal de agendamento.",
+  hours: "",
   credentials: "Licença profissional na Flórida",
   // Fotos da seção "Resultados reais". Adicione apenas fotos próprias/autorizadas.
-  // Formato: { src: "assets/portfolio/arquivo.jpg", category: "loiros" | "morenas", alt: "Descrição", caption: "Legenda" }
+  // Formato: { src: "assets/portfolio/arquivo.jpg", category: "loiros" | "platinados" | "morenas", alt: "Descrição", caption: "Legenda" }
   photos: [
+    // Loiros
+    { src: "assets/portfolio/loiro-01.jpg", category: "loiros", alt: "Cliente de perfil com loiro claro longo em ondas largas.", caption: "Loiro claro em ondas" },
     {
-      src: "assets/FOTOS%20REAIS%20CLIENTES/SaveClip.App_806280689_18628941727041478_3970941238336861141_n.jpg",
+      src: "assets/portfolio/loiro-13.jpg",
       category: "loiros",
       alt: "Cliente com cabelo loiro iluminado longo e ondulado, enquanto Joice ajeita as mechas.",
       caption: "Loiro iluminado com ondas",
     },
+    { src: "assets/portfolio/loiro-04.jpg", category: "loiros", alt: "Cliente de costas com raiz esfumada e comprimento loiro dourado em ondas.", caption: "Raiz esfumada e dourado" },
+    { src: "assets/portfolio/loiro-02.jpg", category: "loiros", alt: "Cliente com loiro bege liso e mechas leves emoldurando o rosto.", caption: "Loiro bege liso" },
     {
-      src: "assets/FOTOS%20REAIS%20CLIENTES/SaveClip.App_806453601_18627752509041478_1304444304344620590_n.jpg",
+      src: "assets/portfolio/loiro-14.jpg",
       category: "loiros",
       alt: "Cliente com cabelo loiro claro em ondas volumosas, enquanto Joice ajeita as mechas.",
       caption: "Loiro claro volumoso",
     },
+    { src: "assets/portfolio/loiro-07.jpg", category: "loiros", alt: "Cliente de costas com loiro rosado longo em ondas suaves.", caption: "Loiro rosé" },
+    { src: "assets/portfolio/loiro-06.jpg", category: "loiros", alt: "Joice ajeita o loiro claro de uma cliente sentada na cadeira do salão.", caption: "Loiro claro com a Joice" },
+    { src: "assets/portfolio/loiro-05.jpg", category: "loiros", alt: "Cliente de costas com meio preso e loiro dourado longo em ondas.", caption: "Dourado com meio preso" },
+    { src: "assets/portfolio/loiro-08.jpg", category: "loiros", alt: "Cliente de costas com loiro dourado longo e liso.", caption: "Dourado liso" },
     {
-      src: "assets/FOTOS%20REAIS%20CLIENTES/SaveClip.App_841956553_18637627762041478_2987152098160786593_n.jpg",
-      category: "loiros",
-      alt: "Cliente com cabelo médio em camadas e mechas loiras sobre base escura.",
-      caption: "Mechas em camadas",
-    },
-    {
-      src: "assets/FOTOS%20REAIS%20CLIENTES/SaveClip.App_858985238_18641497384041478_42878379784386297_n.jpg",
+      src: "assets/portfolio/loiro-16.jpg",
       category: "loiros",
       alt: "Cliente com cabelo longo em tons de mel e loiro dourado.",
       caption: "Loiro mel dourado",
     },
+    { src: "assets/portfolio/loiro-09.jpg", category: "loiros", alt: "Cliente de costas com meio preso, raiz escura e loiro pérola em ondas.", caption: "Loiro pérola com raiz escura" },
+    { src: "assets/portfolio/loiro-11.jpg", category: "loiros", alt: "Cliente de costas com loiro bege longo em ondas definidas.", caption: "Loiro bege em ondas" },
+    {
+      src: "assets/portfolio/loiro-15.jpg",
+      category: "loiros",
+      alt: "Cliente com cabelo médio em camadas e mechas loiras sobre base escura.",
+      caption: "Mechas em camadas",
+    },
+    { src: "assets/portfolio/loiro-10.jpg", category: "loiros", alt: "Cliente de costas com meio preso e loiro claro em ondas marcadas.", caption: "Loiro claro com ondas marcadas" },
+    { src: "assets/portfolio/loiro-03.jpg", category: "loiros", alt: "Cliente de costas com loiro bege claro na altura dos ombros, em ondas.", caption: "Loiro bege médio" },
+    { src: "assets/portfolio/loiro-12.jpg", category: "loiros", alt: "Cliente de perfil com corte reto na altura dos ombros e mechas em loiro bege.", caption: "Corte reto com mechas" },
+    // Platinados
+    { src: "assets/portfolio/platinado-02.jpg", category: "platinados", alt: "Cliente sorrindo com loiro gelo longo em ondas e mechas claras no rosto.", caption: "Loiro gelo" },
+    { src: "assets/portfolio/platinado-01.jpg", category: "platinados", alt: "Antes e depois: em cima, cabelo escuro com pontas claras; embaixo, a mesma cliente com loiro platinado em ondas.", caption: "Antes e depois" },
+    { src: "assets/portfolio/platinado-04.jpg", category: "platinados", alt: "Cliente de costas no salão com meio preso e platinado longo.", caption: "Platinado com meio preso" },
+    { src: "assets/portfolio/platinado-03.jpg", category: "platinados", alt: "Cliente de costas com loiro gelo longo em ondas marcadas.", caption: "Gelo em ondas marcadas" },
+    { src: "assets/portfolio/platinado-08.jpg", category: "platinados", alt: "Cliente de costas com platinado prateado longo e liso.", caption: "Prateado liso" },
+    { src: "assets/portfolio/platinado-11.jpg", category: "platinados", alt: "Joice ajeita o loiro gelo de uma cliente sentada na cadeira do salão.", caption: "Loiro gelo com a Joice" },
+    { src: "assets/portfolio/platinado-06.jpg", category: "platinados", alt: "Cliente de costas com platinado prateado em ondas volumosas.", caption: "Prateado volumoso" },
+    { src: "assets/portfolio/platinado-05.jpg", category: "platinados", alt: "Cliente de costas com meio preso, raiz escura e loiro gelo em ondas.", caption: "Gelo com raiz escura" },
+    { src: "assets/portfolio/platinado-09.jpg", category: "platinados", alt: "Cliente de costas com loiro pérola muito longo em ondas.", caption: "Pérola longo" },
+    { src: "assets/portfolio/platinado-07.jpg", category: "platinados", alt: "Cliente de costas com loiro pérola na altura dos ombros, em ondas.", caption: "Pérola médio" },
+    { src: "assets/portfolio/platinado-12.jpg", category: "platinados", alt: "Cliente de costas com raiz esfumada e loiro gelo em ondas volumosas.", caption: "Gelo com raiz esfumada" },
+    { src: "assets/portfolio/platinado-15.jpg", category: "platinados", alt: "Cliente de costas com platinado acinzentado longo em ondas.", caption: "Platinado acinzentado" },
+    { src: "assets/portfolio/platinado-10.jpg", category: "platinados", alt: "Cliente de costas com raiz escura e loiro pérola longo em ondas.", caption: "Pérola com raiz escura" },
+    { src: "assets/portfolio/platinado-14.jpg", category: "platinados", alt: "Cliente de costas na cadeira do salão com raiz escura e pontas platinadas.", caption: "Pontas platinadas" },
+    { src: "assets/portfolio/platinado-13.jpg", category: "platinados", alt: "Cliente de costas com loiro claro na altura dos ombros e raiz esfumada.", caption: "Claro médio" },
+    { src: "assets/portfolio/platinado-16.jpg", category: "platinados", alt: "Cliente de costas com loiro acinzentado em ondas abertas.", caption: "Loiro acinzentado" },
+    { src: "assets/portfolio/platinado-17.jpg", category: "platinados", alt: "Cliente de costas com cabelo médio em ondas e mechas loiro acinzentadas.", caption: "Médio com mechas" },
+    // Morenas iluminadas
+    { src: "assets/portfolio/morena-04.jpg", category: "morenas", alt: "Cliente sorrindo de lado com base castanho-clara e iluminação em tons de mel.", caption: "Iluminada em tons de mel" },
+    { src: "assets/portfolio/morena-01.jpg", category: "morenas", alt: "Cliente de costas com meio preso, base castanha e mechas douradas em ondas.", caption: "Base castanha e dourado" },
+    { src: "assets/portfolio/morena-02.jpg", category: "morenas", alt: "Cliente de costas com cabelo caramelo longo em ondas.", caption: "Caramelo em ondas" },
+    { src: "assets/portfolio/morena-05.jpg", category: "morenas", alt: "Joice ajeita o cabelo mel dourado de uma cliente sentada na cadeira do salão.", caption: "Mel dourado com a Joice" },
+    { src: "assets/portfolio/morena-03.jpg", category: "morenas", alt: "Cliente de perfil com corte em camadas e mechas caramelo.", caption: "Camadas em caramelo" },
+    { src: "assets/portfolio/morena-06.jpg", category: "morenas", alt: "Joice ajeita o cabelo mel claro de uma cliente de jaqueta jeans.", caption: "Mel claro com a Joice" },
+    { src: "assets/portfolio/morena-07.jpg", category: "morenas", alt: "Cliente de costas com base escura e pontas loiras em cachos.", caption: "Base escura e pontas claras" },
   ],
   // Artigos do blog (técnicas de mechas). Remova todos para esconder a seção.
   posts: [
@@ -116,10 +153,16 @@
       ]
     }
   ],
-  // Adicione apenas depoimentos reais com autorização de publicação.
+  // Prints de mensagens reais, com autorização de publicação. Aparecem na ordem abaixo, em carrossel infinito.
   // A seção de depoimentos só aparece no site quando houver pelo menos um.
-  // Formato: { name: "Nome da aluna", role: "Cabeleireira em ...", text: "Depoimento..." }
-  testimonials: [],
+  // Formato: { src: "assets/depoimentos/arquivo.jpg", width: 800, height: 600, alt: "Transcrição do print" }
+  testimonials: [
+    { src: "assets/depoimentos/mensagem-01.jpg", width: 800, height: 792, alt: "Mensagem no WhatsApp: Quero deixar registrado o quanto sou satisfeita com o trabalho da Joice! Ela é a única que realmente conseguiu acertar o tom de loiro que eu tanto gosto! Meu cabelo fica lindo, saudável, sem quebrar os fios e sempre muito bem hidratado. Não é à toa que minhas amigas vivem elogiando meu loiro e perguntando quem é a profissional que cuida dele! A Joice já cuida do meu loiro há alguns anos confio muito trabalho dela. É aquele tipo de profissional que conquista pela competência, pelo cuidado e pelo resultado! Joice, obrigada por cuidar tão bem do meu cabelo e por sempre entregar esse loiro maravilhoso! Você arrasa!" },
+    { src: "assets/depoimentos/mensagem-02.jpg", width: 800, height: 478, alt: "Mensagem no WhatsApp: Estou simplesmente apaixonada pelo resultado! Ficou exatamente como eu queria, um loiro lindo e super natural. Dá pra ver todo o cuidado e carinho que tu coloca no teu trabalho, desde cada detalhe até o resultado final. É muito bom encontrar uma profissional que entende o que a gente deseja e consegue superar nossas expectativas" },
+    { src: "assets/depoimentos/mensagem-05.jpg", width: 800, height: 1128, alt: "Mensagens no Instagram: Maravilhosoo. Vc fez milagre. Muito feliz mesmo. Obrigadaaaa. Deu muito trabalho e cansaço eu dormindo sentada kkkk..mas valeu muito a pena. Sem dúvidas vc é uma ótima profissional. Parabéns" },
+    { src: "assets/depoimentos/mensagem-03.jpg", width: 800, height: 488, alt: "Mensagem: Joiceeeee !!!! Amei meu cabelo! Ficou lindo! E quero te parabenizar também pelo atendimento, que foi maravilhoso, com muito carinho, atenção e cuidado em cada detalhe. É muito bom encontrar uma profissional que faz tudo com tanto capricho. A sua volta salvou meu loiro !!!! Obrigada por tudo!" },
+    { src: "assets/depoimentos/mensagem-04.jpg", width: 800, height: 290, alt: "Mensagem no WhatsApp: Boa tarde Joice, passando para dizer que amo seu trabalho e o seu atendimento, você sempre deixa meu cabelo da cor que gosto, e o alisamento que você fez ficou perfeito" },
+  ],
 };
 
 window.SITE_CONFIG = SITE_CONFIG;
