@@ -138,7 +138,7 @@ h1 em, h2 em { font-style: italic; background: var(--gold-grad); -webkit-backgro
 .split-media { position: relative; }
 .split-media::before { content: ""; position: absolute; inset: -20px 20px 20px -20px; border: 1px solid var(--line-gold); }
 .split-reverse .split-media::before { inset: -20px -20px 20px 20px; }
-.split-media img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.split-media img { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .split-copy .lead { margin-top: 24px; }
 .split-copy > p:not(.eyebrow):not(.lead) { margin-top: 18px; color: var(--text-2); }
 .pillars { margin: 40px 0 0; padding: 0; list-style: none; }
