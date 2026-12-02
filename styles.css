@@ -218,10 +218,10 @@ h1 em, h2 em { font-style: italic; background: var(--gold-grad); -webkit-backgro
 
 /* Inscrição --------------------------------------------------------------- */
 .offer { position: relative; background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201, 164, 92, .13), transparent), var(--bg-2); border-top: 1px solid var(--line-gold); }
-.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1000px; margin: 0 auto; align-items: stretch; }
-.plan { position: relative; display: flex; flex-direction: column; padding: 48px 40px 40px; background: var(--surface); border: 1px solid var(--line); }
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1200px; margin: 0 auto; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 48px 32px 36px; background: var(--surface); border: 1px solid var(--line); }
 .plan-featured { background: linear-gradient(180deg, #1c1810, #11100d); border-color: var(--gold); box-shadow: 0 0 0 1px rgba(201, 164, 92, .25), 0 40px 80px rgba(201, 164, 92, .12); }
-.plan-badge { position: absolute; top: -14px; left: 40px; padding: 6px 14px; background: var(--gold-grad); color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.plan-badge { position: absolute; top: -14px; left: 32px; padding: 6px 14px; background: var(--gold-grad); color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .plan-type { color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .plan-head h3 { margin: 14px 0 10px; font-size: 30px; }
 .plan-head p { color: var(--text-2); font-size: 15px; }
@@ -237,6 +237,7 @@ h1 em, h2 em { font-style: italic; background: var(--gold-grad); -webkit-backgro
 .plan-featured .plan-price b { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .plan-price span { display: block; margin-top: 6px; color: var(--text-2); font-size: 14px; }
 .plan-price span:empty { display: none; }
+.plan-direct { border-color: rgba(201, 164, 92, .45); }
 .offer-note { margin-top: 44px; text-align: center; color: var(--text-2); font-size: 15px; }
 .offer-note .link { margin-left: 8px; }
 
@@ -407,6 +408,7 @@ html.js .reveal:not(.is-visible) .eyebrow::before { transform: scaleX(0); }
 
 /* Responsivo -------------------------------------------------------------- */
 @media (max-width: 1080px) {
+  .offer-grid { grid-template-columns: 1fr; gap: 40px; max-width: 560px; }
   .header-inner { gap: 12px; }
   .header-cta { margin-left: auto; }
   .menu-toggle { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-gold); border-radius: 50%; background: transparent; }

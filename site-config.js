@@ -11,6 +11,10 @@
       // Link do checkout (Hotmart, Kiwify, Stripe...). Vazio = abre o WhatsApp.
       checkoutUrl: "",
     },
+    // Card "Compra direta": link do checkout aberto pelo botão "Comprar agora".
+    direct: {
+      checkoutUrl: "https://pay.kiwify.com.br/xqXBvH7",
+    },
     presencial: {
       price: "",
       installments: "",
@@ -22,7 +26,6 @@
   cityRegion: "",
   address: "",
   hours: "",
-  credentials: "Licença profissional na Flórida",
   // Fotos da seção "Resultados reais". Adicione apenas fotos próprias/autorizadas.
   // Formato: { src: "assets/portfolio/arquivo.jpg", category: "loiros" | "platinados" | "morenas", alt: "Descrição", caption: "Legenda" }
   photos: [

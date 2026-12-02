@@ -99,6 +99,7 @@
   setLinks(".contact-link", waLink("Olá, Joice!") || "#contato");
   setLinks(".booking-link", waLink("Olá, Joice! Gostaria de agendar um horário no salão.") || config.bookingUrl || "#contato");
   setLinks(".course-online-link", (course.online && course.online.checkoutUrl) || waLink("Olá, Joice! Quero comprar o curso online.") || "#inscricao");
+  setLinks(".course-direct-link", (course.direct && course.direct.checkoutUrl) || "https://pay.kiwify.com.br/xqXBvH7");
   setLinks(".course-presencial-link", waLink("Olá, Joice! Quero garantir minha vaga no curso presencial.") || "#inscricao");
   setLinks(".course-question-link", waLink("Olá, Joice! Tenho uma dúvida sobre o curso.") || "#contato");
 
