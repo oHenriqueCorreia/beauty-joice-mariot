@@ -19,6 +19,10 @@ Quase tudo muda em `site-config.js`:
 - `posts`: artigos do blog
 - `testimonials`: prints do carrossel de depoimentos
 
+### Idiomas
+
+O site tem português, inglês e espanhol. Os textos são escritos em português e traduzidos em `translations.js`, onde a chave é o texto em português exatamente como aparece na página. Ao mudar ou criar um texto, atualize a chave; sem tradução, ele aparece em português. Para divulgar um idioma direto, use `?lang=en` ou `?lang=es` no endereço.
+
 ## Estrutura
 
 - `index.html`, `styles.css`, `script.js`: página, estilos e comportamento

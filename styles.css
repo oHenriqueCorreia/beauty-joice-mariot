@@ -80,7 +80,7 @@ h1 em, h2 em { font-style: italic; background: var(--gold-grad); -webkit-backgro
 .header.is-hidden { transform: translateY(-100%); }
 .header.is-scrolled { border-bottom-color: var(--line-gold); background: rgba(10, 10, 10, .94); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 40px; }
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; }
 .brand-logo { width: auto; height: 52px; }
 .brand-logo-lg { width: clamp(150px, 16vw, 200px); height: auto; }
 .nav { display: flex; gap: 32px; margin-left: auto; }
@@ -88,6 +88,12 @@ h1 em, h2 em { font-style: italic; background: var(--gold-grad); -webkit-backgro
 .nav a:hover, .nav a.is-current { color: var(--gold-light); }
 .nav a.is-current::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: var(--gold); }
 .menu-toggle { display: none; }
+.lang { position: relative; display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--line-gold); border-radius: 50%; color: var(--gold-light); font-size: 12px; font-weight: 600; letter-spacing: .06em; transition: background .25s, border-color .25s; }
+.lang:hover { border-color: var(--gold); background: rgba(201, 164, 92, .08); }
+.lang:focus-within { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+/* O select nativo cobre o botão, invisível; 16px evita o zoom automático do iPhone */
+.lang select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.lang option { background: var(--surface); color: var(--text); }
 
 /* Hero -------------------------------------------------------------------- */
 .hero { position: relative; padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 8vw, 112px); overflow: hidden; }
@@ -407,10 +413,15 @@ html.js .reveal:not(.is-visible) .eyebrow::before { transform: scaleX(0); }
 .whatsapp-float::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #25d366; animation: pulse-ring 2.2s ease-out infinite; }
 
 /* Responsivo -------------------------------------------------------------- */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .header-inner { gap: 24px; }
+  .nav { gap: 20px; }
+}
+
 @media (max-width: 1080px) {
   .offer-grid { grid-template-columns: 1fr; gap: 40px; max-width: 560px; }
   .header-inner { gap: 12px; }
-  .header-cta { margin-left: auto; }
+  .lang { margin-left: auto; }
   .menu-toggle { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-gold); border-radius: 50%; background: transparent; }
   .menu-toggle span { position: absolute; left: 14px; width: 16px; height: 1px; background: var(--gold-light); transition: transform .25s, top .25s; }
   .menu-toggle span:first-child { top: 18px; }
@@ -458,7 +469,9 @@ html.js .reveal:not(.is-visible) .eyebrow::before { transform: scaleX(0); }
   .section { padding: 72px 0; }
   .section-head { margin-bottom: 40px; }
   .lead { font-size: 16px; }
-  .header-cta { padding: 0 14px; font-size: 10px; }
+  .header-inner { gap: 8px; }
+  .brand-logo { height: 36px; }
+  .header-cta { padding: 0 10px; font-size: 10px; }
   .award-pill { font-size: 11px; padding: 8px 14px 8px 12px; }
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-trust { flex-direction: column; gap: 10px; }
@@ -496,7 +509,6 @@ html.js .reveal:not(.is-visible) .eyebrow::before { transform: scaleX(0); }
 
 @media (max-width: 380px) {
   .header-cta { display: none; }
-  .menu-toggle { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

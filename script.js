@@ -5,6 +5,34 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Idiomas: o texto em português da página é a chave de busca em translations.js
+  const LANGS = { pt: "pt-BR", en: "en", es: "es" };
+  const dictionary = window.TRANSLATIONS || {};
+  // Descrição de foto sem tradução própria usa a tradução da legenda
+  (config.photos || []).forEach(photo => { if (photo.alt && !dictionary[photo.alt]) dictionary[photo.alt] = dictionary[photo.caption]; });
+  let lang = "pt";
+  const t = text => {
+    const key = text.trim().replace(/\s+/g, " ");
+    const entry = lang !== "pt" && Object.hasOwn(dictionary, key) && dictionary[key];
+    return entry ? text.replace(text.trim(), () => entry[lang]) : text;
+  };
+  const originals = new WeakMap();
+  function translate(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.data.trim() || node.parentElement.closest("script, style, .lang")) continue;
+      if (!originals.has(node)) originals.set(node, node.data);
+      const text = t(originals.get(node));
+      if (text !== node.data) node.data = text;
+    }
+    root.querySelectorAll("[alt], [aria-label], iframe[title], meta[name=description]").forEach(el => {
+      const attr = ["alt", "aria-label", "title", "content"].find(name => el.hasAttribute(name));
+      if (!originals.has(el)) originals.set(el, el.getAttribute(attr));
+      el.setAttribute(attr, t(originals.get(el)));
+    });
+  }
+
   // Carrossel infinito: três cópias em sequência; o scroll salta uma cópia inteira ao se aproximar das bordas
   function makeCarousel(track, root) {
     const setWidth = () => {
@@ -64,8 +92,9 @@
   const fillGallery = makeCarousel(gallery, document.querySelector(".results"));
   function renderGallery(category) {
     const photos = (config.photos || []).filter(photo => photo.category === category && photo.src);
-    if (!photos.length) { gallery.classList.remove("is-loop"); gallery.innerHTML = '<p class="gallery-empty">Novos resultados em breve.</p>'; return; }
+    if (!photos.length) { gallery.classList.remove("is-loop"); gallery.innerHTML = '<p class="gallery-empty">Novos resultados em breve.</p>'; translate(gallery); return; }
     fillGallery(photos, (photo, index, clone) => `<figure class="gallery-item" style="--i:${index}"${clone ? ' aria-hidden="true"' : ""}><img src="${escape(photo.src)}" alt="${clone ? "" : escape(photo.alt || "")}" width="720" height="960" loading="lazy"><figcaption>${escape(photo.caption || "")}</figcaption></figure>`);
+    translate(gallery);
   }
   const tabs = document.querySelectorAll(".tab");
   tabs.forEach(tab => tab.addEventListener("click", () => {
@@ -96,12 +125,14 @@
   function setLinks(selector, target) {
     document.querySelectorAll(selector).forEach(link => { link.href = target; if (target.startsWith("https://")) { link.target = "_blank"; link.rel = "noreferrer"; } });
   }
-  setLinks(".contact-link", waLink("Olá, Joice!") || "#contato");
-  setLinks(".booking-link", waLink("Olá, Joice! Gostaria de agendar um horário no salão.") || config.bookingUrl || "#contato");
-  setLinks(".course-online-link", (course.online && course.online.checkoutUrl) || waLink("Olá, Joice! Quero comprar o curso online.") || "#inscricao");
-  setLinks(".course-direct-link", (course.direct && course.direct.checkoutUrl) || "https://pay.kiwify.com.br/xqXBvH7");
-  setLinks(".course-presencial-link", waLink("Olá, Joice! Quero garantir minha vaga no curso presencial.") || "#inscricao");
-  setLinks(".course-question-link", waLink("Olá, Joice! Tenho uma dúvida sobre o curso.") || "#contato");
+  function updateLinks() {
+    setLinks(".contact-link", waLink(t("Olá, Joice!")) || "#contato");
+    setLinks(".booking-link", waLink(t("Olá, Joice! Gostaria de agendar um horário no salão.")) || config.bookingUrl || "#contato");
+    setLinks(".course-online-link", (course.online && course.online.checkoutUrl) || waLink(t("Olá, Joice! Quero comprar o curso online.")) || "#inscricao");
+    setLinks(".course-direct-link", (course.direct && course.direct.checkoutUrl) || "https://pay.kiwify.com.br/xqXBvH7");
+    setLinks(".course-presencial-link", waLink(t("Olá, Joice! Quero garantir minha vaga no curso presencial.")) || "#inscricao");
+    setLinks(".course-question-link", waLink(t("Olá, Joice! Tenho uma dúvida sobre o curso.")) || "#contato");
+  }
 
   // Textos vindos do site-config.js; linhas opcionais sem valor ficam escondidas
   document.querySelectorAll("[data-config]").forEach(el => {
@@ -134,7 +165,7 @@
   const nav = document.querySelector("#nav");
   const setMenuOpen = open => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.setAttribute("aria-label", t(open ? "Fechar menu" : "Abrir menu"));
     nav.classList.toggle("is-open", open);
   };
   toggle.addEventListener("click", () => setMenuOpen(toggle.getAttribute("aria-expanded") !== "true"));
@@ -142,6 +173,27 @@
   document.addEventListener("click", event => { if (!event.target.closest(".header")) setMenuOpen(false); });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenuOpen(false); toggle.focus(); }
+  });
+
+  // Seletor de idioma: ?lang=en ou ?lang=es no endereço, depois a última escolha, depois português
+  const langSelect = document.querySelector("#lang");
+  function setLanguage(next) {
+    lang = Object.hasOwn(LANGS, next) ? next : "pt";
+    document.documentElement.lang = LANGS[lang];
+    langSelect.value = lang;
+    document.querySelector(".lang-code").textContent = lang.toUpperCase();
+    translate(document.documentElement);
+    setMenuOpen(toggle.getAttribute("aria-expanded") === "true");
+    updateLinks();
+  }
+  let savedLang = null;
+  try { savedLang = localStorage.getItem("lang"); } catch { /* armazenamento bloqueado */ }
+  setLanguage(new URLSearchParams(location.search).get("lang") || savedLang);
+  langSelect.addEventListener("change", () => {
+    setLanguage(langSelect.value);
+    try { localStorage.setItem("lang", lang); } catch { /* armazenamento bloqueado */ }
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
   });
 
   // Header, barra de progresso, WhatsApp e parallax (um único loop de rolagem)
