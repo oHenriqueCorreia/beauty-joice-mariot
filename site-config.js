@@ -48,14 +48,12 @@
     { src: "assets/portfolio/loiro-32.jpg", category: "loiros", alt: "Joice atrás de uma cliente com loiro mel longo.", caption: "Loiro mel com a Joice" },
     { src: "assets/portfolio/loiro-33.jpg", category: "loiros", alt: "Cliente de costas com loiro claro e raiz marcada em ondas suaves.", caption: "Loiro claro iluminado" },
     { src: "assets/portfolio/loiro-34.jpg", category: "loiros", alt: "Cliente de costas com loiro claro extralongo em ondas.", caption: "Loiro extralongo" },
-    { src: "assets/portfolio/loiro-01.jpg", category: "loiros", alt: "Cliente de perfil com loiro claro longo em ondas largas.", caption: "Loiro claro em ondas" },
     {
       src: "assets/portfolio/loiro-13.jpg",
       category: "loiros",
       alt: "Cliente com cabelo loiro iluminado longo e ondulado, enquanto Joice ajeita as mechas.",
       caption: "Loiro iluminado com ondas",
     },
-    { src: "assets/portfolio/loiro-04.jpg", category: "loiros", alt: "Cliente de costas com raiz esfumada e comprimento loiro dourado em ondas.", caption: "Raiz esfumada e dourado" },
     { src: "assets/portfolio/loiro-07.jpg", category: "loiros", alt: "Cliente de costas com loiro rosado longo em ondas suaves.", caption: "Loiro rosé" },
     { src: "assets/portfolio/loiro-08.jpg", category: "loiros", alt: "Cliente de costas com loiro dourado longo e liso.", caption: "Dourado liso" },
     {
@@ -64,7 +62,6 @@
       alt: "Cliente com cabelo longo em tons de mel e loiro dourado.",
       caption: "Loiro mel dourado",
     },
-    { src: "assets/portfolio/loiro-09.jpg", category: "loiros", alt: "Cliente de costas com meio preso, raiz escura e loiro pérola em ondas.", caption: "Loiro pérola com raiz escura" },
     { src: "assets/portfolio/loiro-11.jpg", category: "loiros", alt: "Cliente de costas com loiro bege longo em ondas definidas.", caption: "Loiro bege em ondas" },
     {
       src: "assets/portfolio/loiro-15.jpg",
@@ -72,7 +69,6 @@
       alt: "Cliente com cabelo médio em camadas e mechas loiras sobre base escura.",
       caption: "Mechas em camadas",
     },
-    { src: "assets/portfolio/loiro-10.jpg", category: "loiros", alt: "Cliente de costas com meio preso e loiro claro em ondas marcadas.", caption: "Loiro claro com ondas marcadas" },
     { src: "assets/portfolio/loiro-03.jpg", category: "loiros", alt: "Cliente de costas com loiro bege claro na altura dos ombros, em ondas.", caption: "Loiro bege médio" },
     // Platinados
     { src: "assets/portfolio/platinado-18.jpg", category: "platinados", alt: "Joice atrás de uma cliente com loiro pérola longo e raiz esfumada.", caption: "Pérola iluminado" },
