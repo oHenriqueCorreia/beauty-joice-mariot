@@ -48,6 +48,7 @@
     { src: "assets/portfolio/loiro-32.jpg", category: "loiros", alt: "Joice atrás de uma cliente com loiro mel longo.", caption: "Loiro mel com a Joice" },
     { src: "assets/portfolio/loiro-33.jpg", category: "loiros", alt: "Cliente de costas com loiro claro e raiz marcada em ondas suaves.", caption: "Loiro claro iluminado" },
     { src: "assets/portfolio/loiro-34.jpg", category: "loiros", alt: "Cliente de costas com loiro claro extralongo em ondas.", caption: "Loiro extralongo" },
+    { src: "assets/portfolio/loiro-35.jpg", category: "loiros", alt: "Cliente de costas com loiro bege iluminado e ondas suaves na altura dos ombros.", caption: "Loiro bege iluminado" },
     {
       src: "assets/portfolio/loiro-13.jpg",
       category: "loiros",
@@ -73,6 +74,11 @@
     // Platinados
     { src: "assets/portfolio/platinado-18.jpg", category: "platinados", alt: "Joice atrás de uma cliente com loiro pérola longo e raiz esfumada.", caption: "Pérola iluminado" },
     { src: "assets/portfolio/platinado-19.jpg", category: "platinados", alt: "Cliente de costas com raiz escura e mechas em loiro pérola.", caption: "Mechas em pérola" },
+    { src: "assets/portfolio/platinado-20.jpg", category: "platinados", alt: "Cliente de costas com cabelo platinado longo em ondas largas.", caption: "Platinado longo em ondas" },
+    { src: "assets/portfolio/platinado-21.jpg", category: "platinados", alt: "Cliente de costas com cabelo platinado longo e ondulado.", caption: "Ondas platinadas" },
+    { src: "assets/portfolio/platinado-22.jpg", category: "platinados", alt: "Cliente de costas com cabelo platinado em ondas volumosas.", caption: "Platinado com volume" },
+    { src: "assets/portfolio/platinado-23.jpg", category: "platinados", alt: "Penteado meio preso em cabelo platinado com ondas.", caption: "Meio preso platinado" },
+    { src: "assets/portfolio/platinado-24.jpg", category: "platinados", alt: "Cliente de costas com cabelo platinado longo e raiz esfumada.", caption: "Platinado com raiz esfumada" },
     { src: "assets/portfolio/platinado-01.jpg", category: "platinados", alt: "Antes e depois: em cima, cabelo escuro com pontas claras; embaixo, a mesma cliente com loiro platinado em ondas.", caption: "Antes e depois" },
     { src: "assets/portfolio/platinado-08.jpg", category: "platinados", alt: "Cliente de costas com platinado prateado longo e liso.", caption: "Prateado liso" },
     { src: "assets/portfolio/platinado-11.jpg", category: "platinados", alt: "Joice ajeita o loiro gelo de uma cliente sentada na cadeira do salão.", caption: "Loiro gelo com a Joice" },
@@ -93,6 +99,7 @@
     { src: "assets/portfolio/morena-03.jpg", category: "morenas", alt: "Cliente de perfil com corte em camadas e mechas caramelo.", caption: "Camadas em caramelo" },
     { src: "assets/portfolio/morena-06.jpg", category: "morenas", alt: "Joice ajeita o cabelo mel claro de uma cliente de jaqueta jeans.", caption: "Mel claro com a Joice" },
     { src: "assets/portfolio/morena-07.jpg", category: "morenas", alt: "Cliente de costas com base escura e pontas loiras em cachos.", caption: "Base escura e pontas claras" },
+    { src: "assets/portfolio/morena-09.jpg", category: "morenas", alt: "Cliente de costas com cabelo castanho e mechas claras em tons frios.", caption: "Morena iluminada em tons frios" },
   ],
   // Artigos do blog (técnicas de mechas). Remova todos para esconder a seção.
   posts: [
